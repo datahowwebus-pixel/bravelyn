@@ -1,0 +1,6 @@
+{
+  "name": "BRAVELYN — Autumn / Winter Lookbook & Interactive Rail",
+  "description": "BRAVELYN minimalist luxury fashion lookbook and interactive hanging rail storefront featuring editorial outfits, studio garment tailoring, and animated shopping bag interactions.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
