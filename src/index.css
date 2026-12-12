@@ -17,6 +17,12 @@
     font-family: var(--font-sans);
     background-color: var(--canvas);
     color: var(--ink);
+    overflow-x: clip;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    overflow-x: clip;
   }
 
   h1, h2, h3, .font-display {

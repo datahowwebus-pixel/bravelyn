@@ -20,10 +20,10 @@ export function AnimatedBagDrop({ event }: AnimatedBagDropProps) {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0, transition: { duration: 0.25 } }}
-          className="fixed inset-0 z-50 pointer-events-none flex items-end justify-center pb-10 sm:pb-16"
+          className="fixed inset-0 z-50 pointer-events-none flex items-end justify-center pb-6 sm:pb-16"
           aria-live="polite"
         >
-          <div className="relative w-72 h-96 flex items-end justify-center">
+          <div className="relative w-72 h-96 flex items-end justify-center scale-[0.82] sm:scale-100 origin-bottom">
             {/* Falling Garment(s) masked cleanly at the top rim of the BRAVELYN bag */}
             <div className="absolute inset-x-0 top-0 bottom-[164px] overflow-hidden flex items-end justify-center z-10">
               {event.garments.map((garment, idx) => (

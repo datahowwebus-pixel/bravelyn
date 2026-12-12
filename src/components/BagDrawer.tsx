@@ -80,10 +80,10 @@ export function BagDrawer({
             exit={{ x: '100%' }}
             transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
             aria-label="Shopping Bag"
-            className="relative z-10 w-full max-w-md h-full bg-[#F4F3EF] border-l border-[#D6D1C5] flex flex-col shadow-2xl"
+            className="relative z-10 w-full max-w-md h-[100dvh] bg-[#F4F3EF] border-l border-[#D6D1C5] flex flex-col shadow-2xl"
           >
             {/* Header */}
-            <div className="h-16 px-6 border-b border-[#D6D1C5] flex items-center justify-between">
+            <div className="h-16 px-4 sm:px-6 border-b border-[#D6D1C5] flex items-center justify-between shrink-0">
               <div className="flex items-center gap-3">
                 {step === 'checkout' && (
                   <button
@@ -115,7 +115,7 @@ export function BagDrawer({
             </div>
 
             {/* Body */}
-            <div className="flex-1 overflow-y-auto px-6 py-6">
+            <div className="flex-1 overflow-y-auto px-4 sm:px-6 py-5 sm:py-6">
               {step === 'confirmed' ? (
                 <div className="py-10 space-y-5">
                   <img
@@ -240,7 +240,7 @@ export function BagDrawer({
                                   onUpdateQty(garment.id, size, -1)
                                 }
                                 aria-label={`Decrease quantity for ${garment.name}`}
-                                className="w-7 h-7 flex items-center justify-center text-[#141413] hover:bg-[#E3DFD4] cursor-pointer"
+                                className="w-8 h-8 sm:w-7 sm:h-7 flex items-center justify-center text-[#141413] hover:bg-[#E3DFD4] cursor-pointer"
                               >
                                 <Minus className="w-3 h-3" />
                               </button>
@@ -251,7 +251,7 @@ export function BagDrawer({
                                 type="button"
                                 onClick={() => onUpdateQty(garment.id, size, 1)}
                                 aria-label={`Increase quantity for ${garment.name}`}
-                                className="w-7 h-7 flex items-center justify-center text-[#141413] hover:bg-[#E3DFD4] cursor-pointer"
+                                className="w-8 h-8 sm:w-7 sm:h-7 flex items-center justify-center text-[#141413] hover:bg-[#E3DFD4] cursor-pointer"
                               >
                                 <Plus className="w-3 h-3" />
                               </button>
@@ -261,7 +261,7 @@ export function BagDrawer({
                               type="button"
                               onClick={() => onRemoveItem(garment.id, size)}
                               aria-label={`Remove ${garment.name}`}
-                              className="p-1.5 text-[#6D6A63] hover:text-[#B81D24] transition-colors cursor-pointer"
+                              className="p-2 text-[#6D6A63] hover:text-[#B81D24] transition-colors cursor-pointer"
                             >
                               <Trash2 className="w-3.5 h-3.5" />
                             </button>
@@ -291,7 +291,7 @@ export function BagDrawer({
                       value={fullName}
                       onChange={(e) => setFullName(e.target.value)}
                       placeholder="Elena Vance"
-                      className="w-full h-10 px-3 bg-white/70 border border-[#CFCAC0] text-sm text-[#141413] focus:outline-none focus:border-[#141413]"
+                      className="w-full h-11 sm:h-10 px-3 bg-white/70 border border-[#CFCAC0] text-base sm:text-sm text-[#141413] focus:outline-none focus:border-[#141413]"
                     />
                   </div>
 
@@ -309,7 +309,7 @@ export function BagDrawer({
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
                       placeholder="client@bravelyn.com"
-                      className="w-full h-10 px-3 bg-white/70 border border-[#CFCAC0] text-sm text-[#141413] focus:outline-none focus:border-[#141413]"
+                      className="w-full h-11 sm:h-10 px-3 bg-white/70 border border-[#CFCAC0] text-base sm:text-sm text-[#141413] focus:outline-none focus:border-[#141413]"
                     />
                   </div>
 
@@ -327,7 +327,7 @@ export function BagDrawer({
                       value={address}
                       onChange={(e) => setAddress(e.target.value)}
                       placeholder="Calle de Velázquez 42"
-                      className="w-full h-10 px-3 bg-white/70 border border-[#CFCAC0] text-sm text-[#141413] focus:outline-none focus:border-[#141413]"
+                      className="w-full h-11 sm:h-10 px-3 bg-white/70 border border-[#CFCAC0] text-base sm:text-sm text-[#141413] focus:outline-none focus:border-[#141413]"
                     />
                   </div>
 
@@ -345,7 +345,7 @@ export function BagDrawer({
                       value={postalCode}
                       onChange={(e) => setPostalCode(e.target.value)}
                       placeholder="Madrid 28001"
-                      className="w-full h-10 px-3 bg-white/70 border border-[#CFCAC0] text-sm text-[#141413] focus:outline-none focus:border-[#141413]"
+                      className="w-full h-11 sm:h-10 px-3 bg-white/70 border border-[#CFCAC0] text-base sm:text-sm text-[#141413] focus:outline-none focus:border-[#141413]"
                     />
                   </div>
 
@@ -359,7 +359,7 @@ export function BagDrawer({
 
             {/* Footer Summary */}
             {items.length > 0 && step !== 'confirmed' && (
-              <div className="p-6 border-t border-[#D6D1C5] bg-[#E3DFD4]/60 space-y-3">
+              <div className="p-4 sm:p-6 border-t border-[#D6D1C5] bg-[#E3DFD4]/60 space-y-3 shrink-0">
                 <div className="flex justify-between text-xs text-[#6D6A63]">
                   <span>Shipping</span>
                   <span className="tabular-nums font-medium text-[#141413]">

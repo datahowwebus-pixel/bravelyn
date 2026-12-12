@@ -49,11 +49,11 @@ function StageRail({
 }) {
   return (
     <div
-      className={`flex flex-wrap items-center justify-between gap-4 border-b pb-3 ${
+      className={`flex items-center justify-between gap-2 sm:gap-4 border-b pb-2 sm:pb-3 ${
         dark ? 'border-white/15 text-[#F4F3EF]' : 'border-[#141413]/15 text-[#141413]'
       }`}
     >
-      <div className="flex items-center gap-3 min-w-0">
+      <div className="flex items-center gap-2 sm:gap-3 min-w-0">
         <img
           src={
             dark
@@ -63,12 +63,12 @@ function StageRail({
           alt="BRAVELYN"
           loading="eager"
           decoding="sync"
-          className="h-3.5 sm:h-4 w-auto object-contain shrink-0"
+          className="h-3 sm:h-4 w-auto object-contain shrink-0"
         />
         <span aria-hidden="true" className="opacity-35 shrink-0">
           ·
         </span>
-        <span className="text-[10.5px] font-semibold tracking-[0.22em] uppercase whitespace-nowrap">
+        <span className="text-[9.5px] sm:text-[10.5px] font-semibold tracking-[0.16em] sm:tracking-[0.22em] uppercase truncate">
           {sectionTitle}
         </span>
         <span aria-hidden="true" className="opacity-40 hidden sm:inline shrink-0">
@@ -79,8 +79,8 @@ function StageRail({
         </span>
       </div>
 
-      <div className="flex items-center gap-1.5" role="group" aria-label="Scroll stage navigation">
-        <span className="text-[10.5px] font-semibold tabular-nums tracking-[0.16em] mr-2 opacity-80 whitespace-nowrap">
+      <div className="flex items-center gap-1 sm:gap-1.5 shrink-0" role="group" aria-label="Scroll stage navigation">
+        <span className="text-[9.5px] sm:text-[10.5px] font-semibold tabular-nums tracking-[0.14em] sm:tracking-[0.16em] mr-1 sm:mr-2 opacity-80 whitespace-nowrap">
           0{activeStage + 1} / 0{TOTAL_STAGES}
         </span>
         {stageNames.map((label, idx) => {
@@ -92,14 +92,18 @@ function StageRail({
               onClick={() => onSelectStage(idx)}
               title={`Stage 0${idx + 1}: ${label}`}
               aria-label={`Jump to stage ${idx + 1}: ${label}`}
-              className={`h-2 transition-all duration-300 cursor-pointer ${
-                active
-                  ? 'w-7 bg-[#B81D24]'
-                  : dark
-                  ? 'w-2.5 bg-white/25 hover:bg-white/60'
-                  : 'w-2.5 bg-[#141413]/20 hover:bg-[#141413]/55'
-              }`}
-            />
+              className="py-1.5 flex items-center cursor-pointer"
+            >
+              <span
+                className={`block h-1.5 sm:h-2 transition-all duration-300 ${
+                  active
+                    ? 'w-5 sm:w-7 bg-[#B81D24]'
+                    : dark
+                    ? 'w-2 sm:w-2.5 bg-white/25 hover:bg-white/60'
+                    : 'w-2 sm:w-2.5 bg-[#141413]/20 hover:bg-[#141413]/55'
+                }`}
+              />
+            </button>
           );
         })}
       </div>
@@ -126,7 +130,7 @@ function SizeAndBagBar({
   };
 
   return (
-    <div className="space-y-2">
+    <div className="space-y-1.5 sm:space-y-2">
       <div
         className={`grid grid-cols-4 border divide-x ${
           dark
@@ -143,7 +147,7 @@ function SizeAndBagBar({
               key={s}
               type="button"
               onClick={() => setSize(s)}
-              className={`h-8 text-[10px] font-semibold tracking-wider transition-colors cursor-pointer whitespace-nowrap ${
+              className={`h-7 sm:h-8 text-[10px] font-semibold tracking-wider transition-colors cursor-pointer whitespace-nowrap ${
                 active
                   ? dark
                     ? 'bg-[#F4F3EF] text-[#141413]'
@@ -162,7 +166,7 @@ function SizeAndBagBar({
       <button
         type="button"
         onClick={handleAdd}
-        className={`w-full h-9.5 text-[10px] font-semibold tracking-[0.18em] uppercase transition-colors flex items-center justify-center gap-1.5 cursor-pointer whitespace-nowrap ${
+        className={`w-full h-8 sm:h-9.5 text-[9.5px] sm:text-[10px] font-semibold tracking-[0.16em] sm:tracking-[0.18em] uppercase transition-colors flex items-center justify-center gap-1.5 cursor-pointer whitespace-nowrap ${
           added
             ? 'bg-[#B81D24] text-white'
             : dark
@@ -324,7 +328,7 @@ function SectionOneLiquidAtelier({ onAddToBag, onAddPairToBag }: FiveSectionsPro
       className="relative w-full h-[520vh] border-t border-[#DCD9D0]"
     >
       <div
-        className={`sticky top-0 h-screen w-full overflow-hidden transition-colors duration-500 ${bgClass} ${
+        className={`sticky top-0 h-[100dvh] w-full overflow-hidden transition-colors duration-500 ${bgClass} ${
           dark ? 'text-[#F4F3EF]' : 'text-[#141413]'
         }`}
       >
@@ -340,7 +344,7 @@ function SectionOneLiquidAtelier({ onAddToBag, onAddPairToBag }: FiveSectionsPro
           </span>
         </motion.div>
 
-        <div className="relative z-10 h-full max-w-[1440px] mx-auto px-6 lg:px-10 pt-16 pb-6 flex flex-col justify-between">
+        <div className="relative z-10 h-full max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 pt-14 sm:pt-16 pb-3 sm:pb-6 flex flex-col justify-between">
           <StageRail
             sectionTitle="Edition 01 · Liquid Atelier"
             stageNames={SEC1_STAGES}
@@ -350,9 +354,9 @@ function SectionOneLiquidAtelier({ onAddToBag, onAddPairToBag }: FiveSectionsPro
           />
 
           {/* Main Kinetic Stage */}
-          <div className="relative flex-1 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center my-2 min-h-0">
+          <div className="relative flex-1 grid grid-cols-1 lg:grid-cols-12 gap-2.5 sm:gap-4 lg:gap-6 items-center my-1 sm:my-2 min-h-0">
             {/* LEFT / CENTER-LEFT STAGE */}
-            <div className="lg:col-span-6 relative h-[48vh] lg:h-[68vh] flex items-center justify-center">
+            <div className="lg:col-span-6 relative h-[32dvh] min-h-[185px] sm:h-[40dvh] lg:h-[68vh] flex items-center justify-center">
               {/* Coat Model Frame (Always Mounted) */}
               <motion.div
                 style={{ y: driftA }}
@@ -445,15 +449,15 @@ function SectionOneLiquidAtelier({ onAddToBag, onAddPairToBag }: FiveSectionsPro
 
               {/* Stage 7 Left Product Overlay Tag when in Checkout */}
               <div
-                className={`absolute bottom-3 left-3 right-3 max-w-[400px] mx-auto bg-[#201F1D]/95 border border-white/15 p-4 transition-all duration-300 ${
+                className={`absolute bottom-1.5 left-1.5 right-1.5 sm:bottom-3 sm:left-3 sm:right-3 max-w-[400px] mx-auto bg-[#201F1D]/95 border border-white/15 p-2.5 sm:p-4 transition-all duration-300 ${
                   stage === 7 ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4 pointer-events-none'
                 }`}
               >
-                <div className="flex items-baseline justify-between mb-2">
-                  <span className="text-xs font-semibold tracking-wide text-[#F4F3EF]">
+                <div className="flex items-baseline justify-between mb-1.5 sm:mb-2">
+                  <span className="text-[11px] sm:text-xs font-semibold tracking-wide text-[#F4F3EF]">
                     {merino.name}
                   </span>
-                  <span className="text-xs font-semibold tabular-nums text-[#F4F3EF]">
+                  <span className="text-[11px] sm:text-xs font-semibold tabular-nums text-[#F4F3EF]">
                     {formatEuro(merino.price)}
                   </span>
                 </div>
@@ -462,7 +466,7 @@ function SectionOneLiquidAtelier({ onAddToBag, onAddPairToBag }: FiveSectionsPro
             </div>
 
             {/* RIGHT / EDITORIAL & SECOND PRODUCT STAGE */}
-            <div className="lg:col-span-6 relative h-[38vh] lg:h-[68vh] flex flex-col justify-center">
+            <div className="lg:col-span-6 relative h-[34dvh] min-h-[205px] sm:h-[40dvh] lg:h-[68vh] flex flex-col justify-center">
               <div className="relative h-full w-full flex items-center justify-center">
                 {/* Cashmere Studio Garment (Stages 1, 2, 7) */}
                 <motion.div
@@ -546,30 +550,30 @@ function SectionOneLiquidAtelier({ onAddToBag, onAddPairToBag }: FiveSectionsPro
 
                 {/* Editorial Typographic Overlay (Stages 0, 3, 4, 5) */}
                 <div
-                  className={`relative z-20 max-w-md space-y-5 px-4 transition-all duration-400 ${
+                  className={`relative z-20 max-w-md space-y-1.5 sm:space-y-3 lg:space-y-5 px-2 sm:px-4 transition-all duration-400 ${
                     stage === 0 || stage === 3 || stage === 4 || stage === 5
                       ? 'opacity-100 translate-y-0'
                       : 'opacity-0 pointer-events-none translate-y-4'
                   }`}
                 >
                   <p
-                    className={`text-[10.5px] font-semibold tracking-[0.22em] uppercase ${
+                    className={`text-[9.5px] sm:text-[10.5px] font-semibold tracking-[0.2em] uppercase ${
                       dark ? 'text-[#A19D94]' : 'text-[#6D6961]'
                     }`}
                   >
                     {stage >= 4 ? merino.category : coat.category}
                   </p>
-                  <h2 className="font-display text-3xl sm:text-5xl font-bold tracking-[-0.025em] leading-[1.02] text-balance">
+                  <h2 className="font-display text-xl sm:text-3xl lg:text-5xl font-bold tracking-[-0.025em] leading-[1.04] text-balance">
                     {stage >= 4 ? merino.name : coat.name}
                   </h2>
-                  <p className={`text-sm leading-relaxed ${dark ? 'text-[#C8C3B8]' : 'text-[#5C5850]'}`}>
+                  <p className={`text-xs sm:text-sm leading-relaxed line-clamp-2 sm:line-clamp-none ${dark ? 'text-[#C8C3B8]' : 'text-[#5C5850]'}`}>
                     {stage >= 4 ? merino.description : coat.description}
                   </p>
-                  <div className="flex items-baseline gap-4 pt-1">
-                    <span className="font-display text-2xl font-semibold tabular-nums">
+                  <div className="flex items-baseline gap-3 sm:gap-4 pt-1">
+                    <span className="font-display text-xl sm:text-2xl font-semibold tabular-nums">
                       {formatEuro(stage >= 4 ? merino.price : coat.price)}
                     </span>
-                    <span className="text-[10px] tracking-[0.16em] uppercase opacity-70">
+                    <span className="text-[9.5px] sm:text-[10px] tracking-[0.14em] uppercase opacity-70 truncate">
                       {stage >= 4 ? merino.fabricSpec : coat.fabricSpec}
                     </span>
                   </div>
@@ -577,15 +581,15 @@ function SectionOneLiquidAtelier({ onAddToBag, onAddPairToBag }: FiveSectionsPro
 
                 {/* Stage 7 Right Product Checkout Overlay */}
                 <div
-                  className={`absolute bottom-3 left-3 right-3 max-w-[400px] mx-auto bg-[#201F1D]/95 border border-white/15 p-4 transition-all duration-300 z-30 ${
+                  className={`absolute bottom-1.5 left-1.5 right-1.5 sm:bottom-3 sm:left-3 sm:right-3 max-w-[400px] mx-auto bg-[#201F1D]/95 border border-white/15 p-2.5 sm:p-4 transition-all duration-300 z-30 ${
                     stage === 7 ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4 pointer-events-none'
                   }`}
                 >
-                  <div className="flex items-baseline justify-between mb-2">
-                    <span className="text-xs font-semibold tracking-wide text-[#F4F3EF]">
+                  <div className="flex items-baseline justify-between mb-1.5 sm:mb-2">
+                    <span className="text-[11px] sm:text-xs font-semibold tracking-wide text-[#F4F3EF]">
                       {coat.name}
                     </span>
-                    <span className="text-xs font-semibold tabular-nums text-[#F4F3EF]">
+                    <span className="text-[11px] sm:text-xs font-semibold tabular-nums text-[#F4F3EF]">
                       {formatEuro(coat.price)}
                     </span>
                   </div>
@@ -596,8 +600,8 @@ function SectionOneLiquidAtelier({ onAddToBag, onAddPairToBag }: FiveSectionsPro
           </div>
 
           {/* Bottom Bar */}
-          <div className="flex flex-wrap items-center justify-between gap-4 pt-3 border-t border-current/15 text-[11px]">
-            <span className="tracking-[0.16em] uppercase opacity-75">
+          <div className="flex items-center justify-between gap-2 sm:gap-4 pt-2 sm:pt-3 border-t border-current/15 text-[10px] sm:text-[11px]">
+            <span className="tracking-[0.12em] sm:tracking-[0.16em] uppercase opacity-75 truncate min-w-0 flex-1">
               {stage < 4
                 ? `${coat.name} · Scroll to explore all 8 liquid stages`
                 : stage < 7
@@ -613,7 +617,7 @@ function SectionOneLiquidAtelier({ onAddToBag, onAddPairToBag }: FiveSectionsPro
                     { garment: merino, size: merino.defaultSize },
                   ])
                 }
-                className={`px-4 py-2 text-[10px] font-semibold tracking-[0.18em] uppercase transition-colors cursor-pointer whitespace-nowrap ${
+                className={`px-2.5 py-1.5 sm:px-4 sm:py-2 text-[9px] sm:text-[10px] font-semibold tracking-[0.14em] sm:tracking-[0.18em] uppercase transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
                   dark
                     ? 'bg-[#F4F3EF] text-[#141413] hover:bg-[#E0DCD2]'
                     : 'bg-[#141413] text-[#F4F3EF] hover:bg-[#B81D24]'
@@ -678,9 +682,9 @@ function SectionTwoKineticShutter({ onAddToBag, onAddPairToBag }: FiveSectionsPr
   return (
     <section ref={containerRef} id="section-02" className="relative w-full h-[520vh]">
       <div
-        className={`sticky top-0 h-screen w-full overflow-hidden transition-colors duration-500 ${bgClass} text-[#F4F3EF]`}
+        className={`sticky top-0 h-[100dvh] w-full overflow-hidden transition-colors duration-500 ${bgClass} text-[#F4F3EF]`}
       >
-        <div className="relative z-10 h-full max-w-[1440px] mx-auto px-6 lg:px-10 pt-16 pb-6 flex flex-col justify-between">
+        <div className="relative z-10 h-full max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 pt-14 sm:pt-16 pb-3 sm:pb-6 flex flex-col justify-between">
           <StageRail
             sectionTitle="Edition 02 · Kinetic Shutter"
             stageNames={SEC2_STAGES}
@@ -690,11 +694,11 @@ function SectionTwoKineticShutter({ onAddToBag, onAddPairToBag }: FiveSectionsPr
           />
 
           <div
-            className="relative flex-1 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center my-2 min-h-0"
+            className="relative flex-1 grid grid-cols-1 lg:grid-cols-12 gap-2.5 sm:gap-4 lg:gap-6 items-center my-1 sm:my-2 min-h-0"
             style={{ perspective: '1200px' }}
           >
             {/* LEFT SLOT */}
-            <div className="lg:col-span-6 relative h-[44vh] lg:h-[68vh] flex items-center justify-center">
+            <div className="lg:col-span-6 relative h-[32dvh] min-h-[185px] sm:h-[40dvh] lg:h-[68vh] flex items-center justify-center">
               {/* Nocturne Leather Model */}
               <motion.div
                 style={{ y: swayY }}
@@ -842,13 +846,13 @@ function SectionTwoKineticShutter({ onAddToBag, onAddPairToBag }: FiveSectionsPr
 
               {/* Stage 7 Left Checkout Card */}
               <div
-                className={`absolute bottom-3 left-3 right-3 max-w-[400px] mx-auto bg-[#121211]/95 border border-white/20 p-4 transition-all duration-300 z-30 ${
+                className={`absolute bottom-1.5 left-1.5 right-1.5 sm:bottom-3 sm:left-3 sm:right-3 max-w-[400px] mx-auto bg-[#121211]/95 border border-white/20 p-2.5 sm:p-4 transition-all duration-300 z-30 ${
                   stage === 7 ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4 pointer-events-none'
                 }`}
               >
-                <div className="flex items-baseline justify-between mb-2">
-                  <span className="text-xs font-semibold">{aviator.name}</span>
-                  <span className="text-xs font-semibold tabular-nums">
+                <div className="flex items-baseline justify-between mb-1.5 sm:mb-2">
+                  <span className="text-[11px] sm:text-xs font-semibold">{aviator.name}</span>
+                  <span className="text-[11px] sm:text-xs font-semibold tabular-nums">
                     {formatEuro(aviator.price)}
                   </span>
                 </div>
@@ -857,7 +861,7 @@ function SectionTwoKineticShutter({ onAddToBag, onAddPairToBag }: FiveSectionsPr
             </div>
 
             {/* RIGHT SLOT */}
-            <div className="lg:col-span-6 relative h-[40vh] lg:h-[68vh] flex items-center justify-center">
+            <div className="lg:col-span-6 relative h-[34dvh] min-h-[205px] sm:h-[40dvh] lg:h-[68vh] flex items-center justify-center">
               {/* Nocturne Leather Trench Cutout (Stages 1, 2, 7) */}
               <motion.div
                 style={{ y: counterY }}
@@ -916,26 +920,26 @@ function SectionTwoKineticShutter({ onAddToBag, onAddPairToBag }: FiveSectionsPr
 
               {/* Narrative Editorial Panel (Stages 0, 3, 4, 5) */}
               <div
-                className={`relative z-20 max-w-md space-y-5 px-4 transition-all duration-400 ${
+                className={`relative z-20 max-w-md space-y-1.5 sm:space-y-3 lg:space-y-5 px-2 sm:px-4 transition-all duration-400 ${
                   stage === 0 || stage === 3 || stage === 4 || stage === 5
                     ? 'opacity-100 translate-y-0'
                     : 'opacity-0 pointer-events-none translate-y-4'
                 }`}
               >
-                <p className="text-[10.5px] font-semibold tracking-[0.22em] uppercase text-[#C9B9AA]">
+                <p className="text-[9.5px] sm:text-[10.5px] font-semibold tracking-[0.2em] uppercase text-[#C9B9AA]">
                   {stage >= 4 ? aviator.category : trench.category}
                 </p>
-                <h2 className="font-display text-3xl sm:text-5xl font-bold tracking-[-0.025em] leading-[1.02] text-balance">
+                <h2 className="font-display text-xl sm:text-3xl lg:text-5xl font-bold tracking-[-0.025em] leading-[1.04] text-balance">
                   {stage >= 4 ? aviator.name : trench.name}
                 </h2>
-                <p className="text-sm text-[#D6CEC5] leading-relaxed">
+                <p className="text-xs sm:text-sm text-[#D6CEC5] leading-relaxed line-clamp-2 sm:line-clamp-none">
                   {stage >= 4 ? aviator.description : trench.description}
                 </p>
-                <div className="flex items-baseline gap-4 border-t border-white/15 pt-4">
-                  <span className="font-display text-3xl font-semibold tabular-nums">
+                <div className="flex items-baseline gap-3 sm:gap-4 border-t border-white/15 pt-2 sm:pt-4">
+                  <span className="font-display text-xl sm:text-3xl font-semibold tabular-nums">
                     {formatEuro(stage >= 4 ? aviator.price : trench.price)}
                   </span>
-                  <span className="text-[10px] tracking-[0.16em] uppercase text-[#C9B9AA]">
+                  <span className="text-[9.5px] sm:text-[10px] tracking-[0.14em] uppercase text-[#C9B9AA] truncate">
                     {stage >= 4 ? aviator.fabricSpec : trench.fabricSpec}
                   </span>
                 </div>
@@ -943,13 +947,13 @@ function SectionTwoKineticShutter({ onAddToBag, onAddPairToBag }: FiveSectionsPr
 
               {/* Stage 7 Right Checkout Card */}
               <div
-                className={`absolute bottom-3 left-3 right-3 max-w-[400px] mx-auto bg-[#121211]/95 border border-white/20 p-4 transition-all duration-300 z-30 ${
+                className={`absolute bottom-1.5 left-1.5 right-1.5 sm:bottom-3 sm:left-3 sm:right-3 max-w-[400px] mx-auto bg-[#121211]/95 border border-white/20 p-2.5 sm:p-4 transition-all duration-300 z-30 ${
                   stage === 7 ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4 pointer-events-none'
                 }`}
               >
-                <div className="flex items-baseline justify-between mb-2">
-                  <span className="text-xs font-semibold">{trench.name}</span>
-                  <span className="text-xs font-semibold tabular-nums">
+                <div className="flex items-baseline justify-between mb-1.5 sm:mb-2">
+                  <span className="text-[11px] sm:text-xs font-semibold">{trench.name}</span>
+                  <span className="text-[11px] sm:text-xs font-semibold tabular-nums">
                     {formatEuro(trench.price)}
                   </span>
                 </div>
@@ -958,8 +962,8 @@ function SectionTwoKineticShutter({ onAddToBag, onAddPairToBag }: FiveSectionsPr
             </div>
           </div>
 
-          <div className="flex flex-wrap items-center justify-between gap-4 pt-3 border-t border-white/15 text-[11px]">
-            <span className="tracking-[0.16em] uppercase text-[#C9B9AA]">
+          <div className="flex items-center justify-between gap-2 sm:gap-4 pt-2 sm:pt-3 border-t border-white/15 text-[10px] sm:text-[11px]">
+            <span className="tracking-[0.12em] sm:tracking-[0.16em] uppercase text-[#C9B9AA] truncate min-w-0 flex-1">
               {stage < 4
                 ? `${trench.name} · Drum-Dyed Spanish Nappa`
                 : stage < 7
@@ -975,9 +979,9 @@ function SectionTwoKineticShutter({ onAddToBag, onAddPairToBag }: FiveSectionsPr
                     { garment: aviator, size: aviator.defaultSize },
                   ])
                 }
-                className="px-4 py-2 bg-[#F4F3EF] text-[#141413] text-[10px] font-semibold tracking-[0.18em] uppercase hover:bg-[#B81D24] hover:text-white transition-colors cursor-pointer whitespace-nowrap"
+                className="px-2.5 py-1.5 sm:px-4 sm:py-2 bg-[#F4F3EF] text-[#141413] text-[9px] sm:text-[10px] font-semibold tracking-[0.14em] sm:tracking-[0.18em] uppercase hover:bg-[#B81D24] hover:text-white transition-colors cursor-pointer whitespace-nowrap shrink-0"
               >
-                Add Leather & Shearling Pair · {formatEuro(trench.price + aviator.price)}
+                Add Leather &amp; Shearling Pair · {formatEuro(trench.price + aviator.price)}
               </button>
             )}
           </div>
@@ -1039,7 +1043,7 @@ function SectionThreeOrbitalPrism({ onAddToBag, onAddPairToBag }: FiveSectionsPr
   return (
     <section ref={containerRef} id="section-03" className="relative w-full h-[520vh]">
       <div
-        className={`sticky top-0 h-screen w-full overflow-hidden transition-colors duration-500 ${bgClass} ${
+        className={`sticky top-0 h-[100dvh] w-full overflow-hidden transition-colors duration-500 ${bgClass} ${
           dark ? 'text-[#F4F3EF]' : 'text-[#141413]'
         }`}
       >
@@ -1055,7 +1059,7 @@ function SectionThreeOrbitalPrism({ onAddToBag, onAddPairToBag }: FiveSectionsPr
           style={{ rotate: compassRotate }}
           animate={{ opacity: stage === 0 || stage === 4 || stage === 6 ? 0.28 : 0.08 }}
           viewBox="0 0 400 400"
-          className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[78vh] h-[78vh]"
+          className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[56vw] sm:w-[78vh] h-[56vw] sm:h-[78vh]"
           fill="none"
         >
           <circle
@@ -1071,7 +1075,7 @@ function SectionThreeOrbitalPrism({ onAddToBag, onAddPairToBag }: FiveSectionsPr
           <line x1="0" y1="200" x2="400" y2="200" stroke="currentColor" strokeWidth="0.6" />
         </motion.svg>
 
-        <div className="relative z-10 h-full max-w-[1440px] mx-auto px-6 lg:px-10 pt-16 pb-6 flex flex-col justify-between">
+        <div className="relative z-10 h-full max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 pt-14 sm:pt-16 pb-3 sm:pb-6 flex flex-col justify-between">
           <StageRail
             sectionTitle="Edition 03 · Orbital Prism"
             stageNames={SEC3_STAGES}
@@ -1080,9 +1084,9 @@ function SectionThreeOrbitalPrism({ onAddToBag, onAddPairToBag }: FiveSectionsPr
             onSelectStage={(idx) => jumpToSectionStage(containerRef.current, idx)}
           />
 
-          <div className="relative flex-1 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center my-2 min-h-0">
+          <div className="relative flex-1 grid grid-cols-1 lg:grid-cols-12 gap-2.5 sm:gap-4 lg:gap-6 items-center my-1 sm:my-2 min-h-0">
             {/* LEFT FRAME */}
-            <div className="lg:col-span-6 relative h-[44vh] lg:h-[68vh] flex items-center justify-center">
+            <div className="lg:col-span-6 relative h-[32dvh] min-h-[185px] sm:h-[40dvh] lg:h-[68vh] flex items-center justify-center">
               {/* Sculpted Charcoal Cape Model (Stages 0, 1, 3, 6) */}
               <motion.div
                 style={{ y: stepA }}
@@ -1185,13 +1189,13 @@ function SectionThreeOrbitalPrism({ onAddToBag, onAddPairToBag }: FiveSectionsPr
 
               {/* Stage 7 Left Checkout Card */}
               <div
-                className={`absolute bottom-3 left-3 right-3 max-w-[400px] mx-auto bg-[#1D1C1A]/95 border border-white/20 p-4 text-[#F4F3EF] transition-all duration-300 z-30 ${
+                className={`absolute bottom-1.5 left-1.5 right-1.5 sm:bottom-3 sm:left-3 sm:right-3 max-w-[400px] mx-auto bg-[#1D1C1A]/95 border border-white/20 p-2.5 sm:p-4 text-[#F4F3EF] transition-all duration-300 z-30 ${
                   stage === 7 ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4 pointer-events-none'
                 }`}
               >
-                <div className="flex items-baseline justify-between mb-2">
-                  <span className="text-xs font-semibold">{cape.name}</span>
-                  <span className="text-xs font-semibold tabular-nums">
+                <div className="flex items-baseline justify-between mb-1.5 sm:mb-2">
+                  <span className="text-[11px] sm:text-xs font-semibold">{cape.name}</span>
+                  <span className="text-[11px] sm:text-xs font-semibold tabular-nums">
                     {formatEuro(cape.price)}
                   </span>
                 </div>
@@ -1200,7 +1204,7 @@ function SectionThreeOrbitalPrism({ onAddToBag, onAddPairToBag }: FiveSectionsPr
             </div>
 
             {/* RIGHT FRAME */}
-            <div className="lg:col-span-6 relative h-[40vh] lg:h-[68vh] flex items-center justify-center">
+            <div className="lg:col-span-6 relative h-[34dvh] min-h-[205px] sm:h-[40dvh] lg:h-[68vh] flex items-center justify-center">
               {/* Sculpted Cape Cutout (Stage 1 Stepped Plinth) */}
               <motion.div
                 style={{ y: stepB }}
@@ -1293,26 +1297,26 @@ function SectionThreeOrbitalPrism({ onAddToBag, onAddPairToBag }: FiveSectionsPr
 
               {/* Typographic Story Panel (Stages 0, 3, 4, 5) */}
               <div
-                className={`relative z-20 max-w-md space-y-5 px-4 transition-all duration-400 ${
+                className={`relative z-20 max-w-md space-y-1.5 sm:space-y-3 lg:space-y-5 px-2 sm:px-4 transition-all duration-400 ${
                   stage === 0 || stage === 3 || stage === 4 || stage === 5
                     ? 'opacity-100 translate-y-0'
                     : 'opacity-0 pointer-events-none translate-y-4'
                 } ${stage === 3 ? 'text-[#F4F3EF]' : ''}`}
               >
-                <p className="text-[10.5px] font-semibold tracking-[0.22em] uppercase opacity-75">
+                <p className="text-[9.5px] sm:text-[10.5px] font-semibold tracking-[0.2em] uppercase opacity-75">
                   {stage >= 4 ? saffron.category : cape.category}
                 </p>
-                <h2 className="font-display text-3xl sm:text-5xl font-bold tracking-[-0.025em] leading-[1.02] text-balance">
+                <h2 className="font-display text-xl sm:text-3xl lg:text-5xl font-bold tracking-[-0.025em] leading-[1.04] text-balance">
                   {stage >= 4 ? saffron.name : cape.name}
                 </h2>
-                <p className="text-sm leading-relaxed opacity-85">
+                <p className="text-xs sm:text-sm leading-relaxed opacity-85 line-clamp-2 sm:line-clamp-none">
                   {stage >= 4 ? saffron.description : cape.description}
                 </p>
-                <div className="flex items-baseline gap-4 pt-2 border-t border-current/20">
-                  <span className="font-display text-3xl font-semibold tabular-nums">
+                <div className="flex items-baseline gap-3 sm:gap-4 pt-1.5 sm:pt-2 border-t border-current/20">
+                  <span className="font-display text-xl sm:text-3xl font-semibold tabular-nums">
                     {formatEuro(stage >= 4 ? saffron.price : cape.price)}
                   </span>
-                  <span className="text-[10px] tracking-[0.16em] uppercase opacity-70">
+                  <span className="text-[9.5px] sm:text-[10px] tracking-[0.14em] uppercase opacity-70 truncate">
                     {stage >= 4 ? saffron.fabricSpec : cape.fabricSpec}
                   </span>
                 </div>
@@ -1320,13 +1324,13 @@ function SectionThreeOrbitalPrism({ onAddToBag, onAddPairToBag }: FiveSectionsPr
 
               {/* Stage 7 Right Checkout Card */}
               <div
-                className={`absolute bottom-3 left-3 right-3 max-w-[400px] mx-auto bg-[#1D1C1A]/95 border border-white/20 p-4 text-[#F4F3EF] transition-all duration-300 z-30 ${
+                className={`absolute bottom-1.5 left-1.5 right-1.5 sm:bottom-3 sm:left-3 sm:right-3 max-w-[400px] mx-auto bg-[#1D1C1A]/95 border border-white/20 p-2.5 sm:p-4 text-[#F4F3EF] transition-all duration-300 z-30 ${
                   stage === 7 ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4 pointer-events-none'
                 }`}
               >
-                <div className="flex items-baseline justify-between mb-2">
-                  <span className="text-xs font-semibold">{saffron.name}</span>
-                  <span className="text-xs font-semibold tabular-nums">
+                <div className="flex items-baseline justify-between mb-1.5 sm:mb-2">
+                  <span className="text-[11px] sm:text-xs font-semibold">{saffron.name}</span>
+                  <span className="text-[11px] sm:text-xs font-semibold tabular-nums">
                     {formatEuro(saffron.price)}
                   </span>
                 </div>
@@ -1335,8 +1339,8 @@ function SectionThreeOrbitalPrism({ onAddToBag, onAddPairToBag }: FiveSectionsPr
             </div>
           </div>
 
-          <div className="flex flex-wrap items-center justify-between gap-4 pt-3 border-t border-current/15 text-[11px]">
-            <span className="tracking-[0.16em] uppercase opacity-75">
+          <div className="flex items-center justify-between gap-2 sm:gap-4 pt-2 sm:pt-3 border-t border-current/15 text-[10px] sm:text-[11px]">
+            <span className="tracking-[0.12em] sm:tracking-[0.16em] uppercase opacity-75 truncate min-w-0 flex-1">
               {stage < 4
                 ? `${cape.name} · Biella Virgin Wool Melton`
                 : stage < 7
@@ -1352,7 +1356,7 @@ function SectionThreeOrbitalPrism({ onAddToBag, onAddPairToBag }: FiveSectionsPr
                     { garment: saffron, size: saffron.defaultSize },
                   ])
                 }
-                className={`px-4 py-2 text-[10px] font-semibold tracking-[0.18em] uppercase transition-colors cursor-pointer whitespace-nowrap ${
+                className={`px-2.5 py-1.5 sm:px-4 sm:py-2 text-[9px] sm:text-[10px] font-semibold tracking-[0.14em] sm:tracking-[0.18em] uppercase transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
                   dark
                     ? 'bg-[#F4F3EF] text-[#141413] hover:bg-[#B81D24] hover:text-white'
                     : 'bg-[#141413] text-[#F4F3EF] hover:bg-[#B81D24]'
@@ -1423,7 +1427,7 @@ function SectionFourMetropolitanHorizon({
   return (
     <section ref={containerRef} id="section-04" className="relative w-full h-[520vh]">
       <div
-        className={`sticky top-0 h-screen w-full overflow-hidden transition-colors duration-500 ${bgClass} ${
+        className={`sticky top-0 h-[100dvh] w-full overflow-hidden transition-colors duration-500 ${bgClass} ${
           dark ? 'text-[#F4F3EF]' : 'text-[#0E1525]'
         }`}
       >
@@ -1438,7 +1442,7 @@ function SectionFourMetropolitanHorizon({
           ))}
         </div>
 
-        <div className="relative z-10 h-full max-w-[1440px] mx-auto px-6 lg:px-10 pt-16 pb-6 flex flex-col justify-between">
+        <div className="relative z-10 h-full max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 pt-14 sm:pt-16 pb-3 sm:pb-6 flex flex-col justify-between">
           <StageRail
             sectionTitle="Edition 04 · Metropolitan Tailoring"
             stageNames={SEC4_STAGES}
@@ -1447,9 +1451,9 @@ function SectionFourMetropolitanHorizon({
             onSelectStage={(idx) => jumpToSectionStage(containerRef.current, idx)}
           />
 
-          <div className="relative flex-1 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center my-2 min-h-0">
+          <div className="relative flex-1 grid grid-cols-1 lg:grid-cols-12 gap-2.5 sm:gap-4 lg:gap-6 items-center my-1 sm:my-2 min-h-0">
             {/* LEFT FRAME */}
-            <div className="lg:col-span-6 relative h-[44vh] lg:h-[68vh] flex items-center justify-center">
+            <div className="lg:col-span-6 relative h-[32dvh] min-h-[185px] sm:h-[40dvh] lg:h-[68vh] flex items-center justify-center">
               {/* Castellana Midnight Model */}
               <motion.div
                 style={{ scale: tunnelScale, x: filmX }}
@@ -1543,13 +1547,13 @@ function SectionFourMetropolitanHorizon({
 
               {/* Stage 7 Left Checkout */}
               <div
-                className={`absolute bottom-3 left-3 right-3 max-w-[400px] mx-auto bg-[#0E1525]/95 border border-white/20 p-4 text-[#F4F3EF] transition-all duration-300 z-30 ${
+                className={`absolute bottom-1.5 left-1.5 right-1.5 sm:bottom-3 sm:left-3 sm:right-3 max-w-[400px] mx-auto bg-[#0E1525]/95 border border-white/20 p-2.5 sm:p-4 text-[#F4F3EF] transition-all duration-300 z-30 ${
                   stage === 7 ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4 pointer-events-none'
                 }`}
               >
-                <div className="flex items-baseline justify-between mb-2">
-                  <span className="text-xs font-semibold">{cobalt.name}</span>
-                  <span className="text-xs font-semibold tabular-nums">
+                <div className="flex items-baseline justify-between mb-1.5 sm:mb-2">
+                  <span className="text-[11px] sm:text-xs font-semibold">{cobalt.name}</span>
+                  <span className="text-[11px] sm:text-xs font-semibold tabular-nums">
                     {formatEuro(cobalt.price)}
                   </span>
                 </div>
@@ -1558,7 +1562,7 @@ function SectionFourMetropolitanHorizon({
             </div>
 
             {/* RIGHT FRAME */}
-            <div className="lg:col-span-6 relative h-[40vh] lg:h-[68vh] flex items-center justify-center">
+            <div className="lg:col-span-6 relative h-[34dvh] min-h-[205px] sm:h-[40dvh] lg:h-[68vh] flex items-center justify-center">
               {/* Midnight Blazer Cutout (Stages 1, 2, 7) */}
               <motion.div
                 style={{ x: filmX, y: floatB }}
@@ -1605,26 +1609,26 @@ function SectionFourMetropolitanHorizon({
 
               {/* Editorial Story Panel (Stages 0, 3, 4, 5) */}
               <div
-                className={`relative z-20 max-w-md space-y-5 px-4 transition-all duration-400 ${
+                className={`relative z-20 max-w-md space-y-1.5 sm:space-y-3 lg:space-y-5 px-2 sm:px-4 transition-all duration-400 ${
                   stage === 0 || stage === 3 || stage === 4 || stage === 5
                     ? 'opacity-100 translate-y-0'
                     : 'opacity-0 pointer-events-none translate-y-4'
                 }`}
               >
-                <p className="text-[10.5px] font-semibold tracking-[0.22em] uppercase opacity-75">
+                <p className="text-[9.5px] sm:text-[10.5px] font-semibold tracking-[0.2em] uppercase opacity-75">
                   {stage >= 4 ? cobalt.category : midnight.category}
                 </p>
-                <h2 className="font-display text-3xl sm:text-5xl font-bold tracking-[-0.025em] leading-[1.02] text-balance">
+                <h2 className="font-display text-xl sm:text-3xl lg:text-5xl font-bold tracking-[-0.025em] leading-[1.04] text-balance">
                   {stage >= 4 ? cobalt.name : midnight.name}
                 </h2>
-                <p className="text-sm leading-relaxed opacity-85">
+                <p className="text-xs sm:text-sm leading-relaxed opacity-85 line-clamp-2 sm:line-clamp-none">
                   {stage >= 4 ? cobalt.description : midnight.description}
                 </p>
-                <div className="flex items-baseline gap-4 pt-2 border-t border-current/20">
-                  <span className="font-display text-3xl font-semibold tabular-nums">
+                <div className="flex items-baseline gap-3 sm:gap-4 pt-1.5 sm:pt-2 border-t border-current/20">
+                  <span className="font-display text-xl sm:text-3xl font-semibold tabular-nums">
                     {formatEuro(stage >= 4 ? cobalt.price : midnight.price)}
                   </span>
-                  <span className="text-[10px] tracking-[0.16em] uppercase opacity-70">
+                  <span className="text-[9.5px] sm:text-[10px] tracking-[0.14em] uppercase opacity-70 truncate">
                     {stage >= 4 ? cobalt.fabricSpec : midnight.fabricSpec}
                   </span>
                 </div>
@@ -1632,13 +1636,13 @@ function SectionFourMetropolitanHorizon({
 
               {/* Stage 7 Right Checkout */}
               <div
-                className={`absolute bottom-3 left-3 right-3 max-w-[400px] mx-auto bg-[#0E1525]/95 border border-white/20 p-4 text-[#F4F3EF] transition-all duration-300 z-30 ${
+                className={`absolute bottom-1.5 left-1.5 right-1.5 sm:bottom-3 sm:left-3 sm:right-3 max-w-[400px] mx-auto bg-[#0E1525]/95 border border-white/20 p-2.5 sm:p-4 text-[#F4F3EF] transition-all duration-300 z-30 ${
                   stage === 7 ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4 pointer-events-none'
                 }`}
               >
-                <div className="flex items-baseline justify-between mb-2">
-                  <span className="text-xs font-semibold">{midnight.name}</span>
-                  <span className="text-xs font-semibold tabular-nums">
+                <div className="flex items-baseline justify-between mb-1.5 sm:mb-2">
+                  <span className="text-[11px] sm:text-xs font-semibold">{midnight.name}</span>
+                  <span className="text-[11px] sm:text-xs font-semibold tabular-nums">
                     {formatEuro(midnight.price)}
                   </span>
                 </div>
@@ -1647,8 +1651,8 @@ function SectionFourMetropolitanHorizon({
             </div>
           </div>
 
-          <div className="flex flex-wrap items-center justify-between gap-4 pt-3 border-t border-current/15 text-[11px]">
-            <span className="tracking-[0.16em] uppercase opacity-75">
+          <div className="flex items-center justify-between gap-2 sm:gap-4 pt-2 sm:pt-3 border-t border-current/15 text-[10px] sm:text-[11px]">
+            <span className="tracking-[0.12em] sm:tracking-[0.16em] uppercase opacity-75 truncate min-w-0 flex-1">
               {stage < 4
                 ? `${midnight.name} · Super 130s Chalk-Stripe`
                 : stage < 7
@@ -1664,7 +1668,7 @@ function SectionFourMetropolitanHorizon({
                     { garment: cobalt, size: cobalt.defaultSize },
                   ])
                 }
-                className={`px-4 py-2 text-[10px] font-semibold tracking-[0.18em] uppercase transition-colors cursor-pointer whitespace-nowrap ${
+                className={`px-2.5 py-1.5 sm:px-4 sm:py-2 text-[9px] sm:text-[10px] font-semibold tracking-[0.14em] sm:tracking-[0.18em] uppercase transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
                   dark
                     ? 'bg-[#F4F3EF] text-[#0E1525] hover:bg-[#B81D24] hover:text-white'
                     : 'bg-[#0E1525] text-[#F4F3EF] hover:bg-[#B81D24]'
@@ -1730,7 +1734,7 @@ function SectionFiveBotanicalFinale({ onAddToBag }: FiveSectionsProps) {
   return (
     <section ref={containerRef} id="section-05" className="relative w-full h-[520vh]">
       <div
-        className={`sticky top-0 h-screen w-full overflow-hidden transition-colors duration-500 ${bgClass} ${
+        className={`sticky top-0 h-[100dvh] w-full overflow-hidden transition-colors duration-500 ${bgClass} ${
           dark ? 'text-[#F4F3EF]' : 'text-[#141413]'
         }`}
       >
@@ -1745,7 +1749,7 @@ function SectionFiveBotanicalFinale({ onAddToBag }: FiveSectionsProps) {
           </span>
         </motion.div>
 
-        <div className="relative z-10 h-full max-w-[1440px] mx-auto px-6 lg:px-10 pt-16 pb-6 flex flex-col justify-between">
+        <div className="relative z-10 h-full max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 pt-14 sm:pt-16 pb-3 sm:pb-6 flex flex-col justify-between">
           <StageRail
             sectionTitle="Edition 05 · Botanical Silk"
             stageNames={SEC5_STAGES}
@@ -1754,9 +1758,9 @@ function SectionFiveBotanicalFinale({ onAddToBag }: FiveSectionsProps) {
             onSelectStage={(idx) => jumpToSectionStage(containerRef.current, idx)}
           />
 
-          <div className="relative flex-1 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center my-2 min-h-0">
+          <div className="relative flex-1 grid grid-cols-1 lg:grid-cols-12 gap-2.5 sm:gap-4 lg:gap-6 items-center my-1 sm:my-2 min-h-0">
             {/* LEFT / INTERACTIVE WIPE & MODEL STAGE */}
-            <div className="lg:col-span-6 relative h-[44vh] lg:h-[68vh] flex items-center justify-center">
+            <div className="lg:col-span-6 relative h-[32dvh] min-h-[185px] sm:h-[40dvh] lg:h-[68vh] flex items-center justify-center">
               {/* Retiro Emerald Model */}
               <motion.div
                 style={{ y: archY }}
@@ -1848,13 +1852,13 @@ function SectionFiveBotanicalFinale({ onAddToBag }: FiveSectionsProps) {
                   value={wipePercent}
                   onChange={(e) => setWipePercent(Number(e.target.value))}
                   aria-label="Drag to compare model view and emerald silk shirt cutout"
-                  className="absolute inset-0 w-full h-full opacity-0 cursor-ew-resize z-30"
+                  className="absolute inset-0 w-full h-full opacity-0 cursor-ew-resize z-30 touch-none"
                 />
               </div>
             </div>
 
             {/* RIGHT / SILK CUTOUT & CHECKOUT STAGE */}
-            <div className="lg:col-span-6 relative h-[40vh] lg:h-[68vh] flex items-center justify-center">
+            <div className="lg:col-span-6 relative h-[34dvh] min-h-[205px] sm:h-[40dvh] lg:h-[68vh] flex items-center justify-center">
               {/* Retiro Emerald Shirt Studio Cutout (Stages 1, 2, 3, 5) */}
               <motion.div
                 animate={
@@ -1895,48 +1899,54 @@ function SectionFiveBotanicalFinale({ onAddToBag }: FiveSectionsProps) {
 
               {/* Editorial Story & Checkout Panel (Stages 0, 4, 6, 7) */}
               <div
-                className={`relative z-20 max-w-md w-full space-y-5 px-4 transition-all duration-400 ${
+                className={`relative z-20 max-w-md w-full space-y-1.5 sm:space-y-3 lg:space-y-5 px-2 sm:px-4 transition-all duration-400 ${
                   stage === 0 || stage === 4 || stage === 6 || stage === 7
                     ? 'opacity-100 translate-y-0'
                     : 'opacity-0 pointer-events-none translate-y-4'
                 }`}
               >
-                <p className="text-[10.5px] font-semibold tracking-[0.22em] uppercase opacity-75">
+                <p className="text-[9.5px] sm:text-[10.5px] font-semibold tracking-[0.2em] uppercase opacity-75">
                   BRAVELYN Edition 05 · {silk.category}
                 </p>
-                <h2 className="font-display text-3xl sm:text-5xl font-bold tracking-[-0.025em] leading-[1.02] text-balance">
+                <h2 className="font-display text-xl sm:text-3xl lg:text-5xl font-bold tracking-[-0.025em] leading-[1.04] text-balance">
                   {silk.name}
                 </h2>
-                <p className="text-sm leading-relaxed opacity-85">{silk.description}</p>
-                <div className="flex items-baseline gap-4 pt-2 border-t border-current/20">
-                  <span className="font-display text-3xl font-semibold tabular-nums">
+                <p
+                  className={`text-xs sm:text-sm leading-relaxed opacity-85 line-clamp-2 sm:line-clamp-none ${
+                    stage === 7 ? 'hidden sm:block' : ''
+                  }`}
+                >
+                  {silk.description}
+                </p>
+                <div className="flex items-baseline gap-3 sm:gap-4 pt-1.5 sm:pt-2 border-t border-current/20">
+                  <span className="font-display text-xl sm:text-3xl font-semibold tabular-nums">
                     {formatEuro(silk.price)}
                   </span>
-                  <span className="text-[10px] tracking-[0.16em] uppercase opacity-70">
+                  <span className="text-[9.5px] sm:text-[10px] tracking-[0.14em] uppercase opacity-70 truncate">
                     {silk.fabricSpec}
                   </span>
                 </div>
 
                 {stage === 4 && (
-                  <div className="flex items-center gap-3 text-[10px] tracking-[0.16em] uppercase pt-1">
+                  <div className="flex items-center gap-4 text-[10px] tracking-[0.16em] uppercase pt-1">
                     <button
                       type="button"
                       onClick={() => setWipePercent(92)}
-                      className="underline underline-offset-4 cursor-pointer"
+                      className="py-1 underline underline-offset-4 cursor-pointer"
                     >
                       Model
                     </button>
                     <button
                       type="button"
                       onClick={() => setWipePercent(50)}
-                      className="underline underline-offset-4 cursor-pointer"
+                      className="py-1 underline underline-offset-4 cursor-pointer"
                     >
                       Split 50/50
                     </button>
                     <button
                       type="button"
                       onClick={() => setWipePercent(8)}
-                      className="underline underline-offset-4 cursor-pointer"
+                      className="py-1 underline underline-offset-4 cursor-pointer"
                     >
                       Cutout
                     </button>
@@ -1944,7 +1954,7 @@ function SectionFiveBotanicalFinale({ onAddToBag }: FiveSectionsProps) {
                 )}
 
                 {stage === 7 && (
-                  <div className="pt-2">
+                  <div className="pt-1 sm:pt-2">
                     <SizeAndBagBar garment={silk} dark onAddToBag={onAddToBag} />
                   </div>
                 )}
@@ -1952,14 +1962,14 @@ function SectionFiveBotanicalFinale({ onAddToBag }: FiveSectionsProps) {
             </div>
           </div>
 
-          <div className="flex flex-wrap items-center justify-between gap-4 pt-3 border-t border-current/15 text-[11px]">
-            <span className="tracking-[0.16em] uppercase opacity-75">
+          <div className="flex items-center justify-between gap-2 sm:gap-4 pt-2 sm:pt-3 border-t border-current/15 text-[10px] sm:text-[11px]">
+            <span className="tracking-[0.12em] sm:tracking-[0.16em] uppercase opacity-75 truncate min-w-0 flex-1">
               {silk.name} · BRAVELYN House 22-Momme Mulberry Silk Twill
             </span>
             <button
               type="button"
               onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-              className={`px-4 py-2 text-[10px] font-semibold tracking-[0.18em] uppercase inline-flex items-center gap-1.5 transition-colors cursor-pointer whitespace-nowrap ${
+              className={`px-2.5 py-1.5 sm:px-4 sm:py-2 text-[9px] sm:text-[10px] font-semibold tracking-[0.14em] sm:tracking-[0.18em] uppercase inline-flex items-center gap-1.5 transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
                 dark
                   ? 'bg-[#F4F3EF] text-[#141413] hover:bg-[#B81D24] hover:text-white'
                   : 'bg-[#141413] text-[#F4F3EF] hover:bg-[#B81D24]'

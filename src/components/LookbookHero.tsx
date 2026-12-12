@@ -152,24 +152,24 @@ export function LookbookHero({
       className="relative w-full h-[360vh] bg-[#F4F3EF]"
     >
       {/* Sticky Full-Viewport Stage */}
-      <div className="sticky top-0 h-screen w-full overflow-hidden flex items-center pt-12">
-        <div className="max-w-[1440px] w-full mx-auto px-6 lg:px-10 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-center h-full py-4">
+      <div className="sticky top-0 h-[100dvh] w-full overflow-hidden flex items-center pt-14">
+        <div className="max-w-[1440px] w-full mx-auto px-4 sm:px-6 lg:px-10 grid grid-cols-1 lg:grid-cols-12 gap-2.5 sm:gap-5 lg:gap-10 items-center h-full py-2 sm:py-4">
           {/* LEFT COLUMN: Circular 3D Depth Carousel (Left + Center + Right cleanly framed) */}
           <div
             ref={stageRef}
             onMouseMove={handleStageMouseMove}
             onMouseEnter={() => setIsHoveringCenter(true)}
             onMouseLeave={() => setIsHoveringCenter(false)}
-            className="lg:col-span-6 relative h-[44vh] sm:h-[54vh] lg:h-[82vh] flex items-center justify-center select-none overflow-hidden"
+            className="lg:col-span-6 relative h-[35dvh] min-h-[205px] sm:h-[46dvh] lg:h-[82vh] flex items-center justify-center select-none overflow-hidden"
           >
             {LOOKS.map((look, idx) => {
               const slot = getCircularSlot(idx, activeIndex, LOOKS.length);
               const isCenter = slot === 0;
               const isVisible = Math.abs(slot) <= 1;
 
-              // Position left (-36%) and right (+36%) so side models stand cleanly beside the center model
+              // Position left (-34%) and right (+34%) so side models stand cleanly beside the center model
               const targetX =
-                slot === -1 ? '-36%' : slot === 1 ? '36%' : '0%';
+                slot === -1 ? '-34%' : slot === 1 ? '34%' : '0%';
               const targetScale = isCenter ? 1 : isVisible ? 0.56 : 0.35;
               const targetOpacity = isCenter ? 1 : isVisible ? 0.72 : 0;
               const targetBlur = isCenter ? 'blur(0px)' : 'blur(1.5px)';
@@ -216,7 +216,7 @@ export function LookbookHero({
                         ? `Inspect ${lookWornGarment.name} on The Rail`
                         : `Switch to ${look.title}`
                     }
-                    className={`relative h-[86%] w-[56%] sm:w-[52%] flex items-center justify-center cursor-pointer focus-visible:outline-none ${
+                    className={`relative h-[86%] w-[48%] sm:w-[52%] flex items-center justify-center cursor-pointer focus-visible:outline-none ${
                       isVisible ? 'pointer-events-auto' : 'pointer-events-none'
                     }`}
                   >
@@ -242,21 +242,21 @@ export function LookbookHero({
               );
             })}
 
-            {/* Swipe Drag Capture Layer on Center */}
+            {/* Swipe Drag Capture Layer on Center (Works on Touch & Desktop) */}
             <motion.div
               drag="x"
               dragConstraints={{ left: 0, right: 0 }}
               dragElastic={0.1}
               onDragEnd={(_, info) => {
-                if (info.offset.x < -40) navigateToLook(activeIndex + 1);
-                else if (info.offset.x > 40) navigateToLook(activeIndex - 1);
+                if (info.offset.x < -35) navigateToLook(activeIndex + 1);
+                else if (info.offset.x > 35) navigateToLook(activeIndex - 1);
               }}
               onClick={() => onInspectLookOnRail(activeWornGarmentId)}
-              className="hidden sm:block absolute inset-y-[8%] inset-x-[26%] z-20 cursor-pointer"
+              className="block absolute inset-y-[8%] inset-x-[22%] sm:inset-x-[26%] z-20 cursor-pointer touch-pan-y"
               aria-hidden="true"
             />
 
-            {/* Cursor-Tracking Crimson VIEW Circle */}
+            {/* Cursor-Tracking Crimson VIEW Circle (Desktop Hover) */}
             <motion.div
               style={{
                 left: smoothX,
@@ -274,24 +274,24 @@ export function LookbookHero({
               VIEW
             </motion.div>
 
-            {/* Touch/Mobile VIEW Trigger */}
+            {/* Touch/Mobile VIEW Trigger positioned clear of center model */}
             <button
               type="button"
               onClick={() => onInspectLookOnRail(activeWornGarmentId)}
               aria-label={`View ${GARMENTS[activeWornGarmentId].name} on The Rail`}
-              className="lg:hidden absolute right-3 top-1/2 -translate-y-1/2 z-30 w-12 h-12 rounded-full bg-[#B81D24] text-white text-[9.5px] font-semibold tracking-[0.18em] uppercase flex items-center justify-center shadow-lg cursor-pointer"
+              className="lg:hidden absolute right-2 top-2 z-30 w-10 h-10 rounded-full bg-[#B81D24] text-white text-[8.5px] font-semibold tracking-[0.16em] uppercase flex items-center justify-center shadow-lg cursor-pointer"
             >
               VIEW
             </button>
 
             {/* Bottom Carousel Index & Arrows */}
-            <div className="absolute bottom-0 inset-x-0 z-30 flex items-center justify-between pt-2">
-              <div className="flex items-center gap-2">
+            <div className="absolute bottom-0 inset-x-0 z-30 flex items-center justify-between pt-1">
+              <div className="flex items-center gap-1.5 sm:gap-2">
                 <button
                   type="button"
                   onClick={() => navigateToLook(activeIndex - 1)}
                   aria-label="Previous look"
-                  className="w-8 h-8 border border-[#D4D0C8] bg-[#F4F3EF]/85 flex items-center justify-center text-[#141413] hover:bg-[#141413] hover:text-[#F4F3EF] transition-colors cursor-pointer"
+                  className="w-8 h-8 sm:w-8 sm:h-8 border border-[#D4D0C8] bg-[#F4F3EF]/90 flex items-center justify-center text-[#141413] hover:bg-[#141413] hover:text-[#F4F3EF] transition-colors cursor-pointer"
                 >
                   <ChevronLeft className="w-3.5 h-3.5" />
                 </button>
@@ -299,46 +299,53 @@ export function LookbookHero({
                   type="button"
                   onClick={() => navigateToLook(activeIndex + 1)}
                   aria-label="Next look"
-                  className="w-8 h-8 border border-[#D4D0C8] bg-[#F4F3EF]/85 flex items-center justify-center text-[#141413] hover:bg-[#141413] hover:text-[#F4F3EF] transition-colors cursor-pointer"
+                  className="w-8 h-8 sm:w-8 sm:h-8 border border-[#D4D0C8] bg-[#F4F3EF]/90 flex items-center justify-center text-[#141413] hover:bg-[#141413] hover:text-[#F4F3EF] transition-colors cursor-pointer"
                 >
                   <ChevronRight className="w-3.5 h-3.5" />
                 </button>
-                <span className="text-[10.5px] font-medium tracking-[0.18em] text-[#76736C] tabular-nums ml-1.5">
+                <span className="text-[10.5px] font-medium tracking-[0.18em] text-[#76736C] tabular-nums ml-1 sm:ml-1.5">
                   {activeLook.indexLabel}
                 </span>
               </div>
 
-              <div className="flex items-center gap-1.5">
+              <div className="flex items-center gap-1 sm:gap-1.5">
                 {LOOKS.map((look, idx) => (
                   <button
                     key={look.id}
                     type="button"
                     onClick={() => navigateToLook(idx)}
                     aria-label={`Select ${look.title}`}
-                    className={`h-1 transition-all cursor-pointer ${
-                      idx === activeIndex
-                        ? 'w-6 bg-[#141413]'
-                        : 'w-2 bg-[#CFCBC2] hover:bg-[#8C8982]'
-                    }`}
-                  />
+                    className={`py-2 flex items-center cursor-pointer`}
+                  >
+                    <span
+                      className={`block h-1 transition-all ${
+                        idx === activeIndex
+                          ? 'w-5 sm:w-6 bg-[#141413]'
+                          : 'w-2 bg-[#CFCBC2] hover:bg-[#8C8982]'
+                      }`}
+                    />
+                  </button>
                 ))}
               </div>
             </div>
           </div>
 
           {/* RIGHT COLUMN: IN THIS LOOK Panel (Click any product to dress the left model!) */}
-          <div className="lg:col-span-6 flex flex-col justify-center">
-            <div className="flex items-end justify-between gap-4 pb-3 border-b border-[#DCD9D0]">
-              <div>
-                <p className="text-[9.5px] font-semibold tracking-[0.22em] text-[#76736C] uppercase">
+          <div className="lg:col-span-6 flex flex-col justify-center min-h-0">
+            <div className="flex items-end justify-between gap-3 pb-2 sm:pb-3 border-b border-[#DCD9D0]">
+              <div className="min-w-0">
+                <p className="text-[9px] sm:text-[9.5px] font-semibold tracking-[0.22em] text-[#76736C] uppercase">
                   BRAVELYN · IN THIS LOOK
                 </p>
-                <h1 className="font-display text-sm sm:text-base font-semibold tracking-[0.06em] uppercase text-[#141413] mt-0.5">
+                <h1 className="font-display text-xs sm:text-base font-semibold tracking-[0.06em] uppercase text-[#141413] mt-0.5 truncate">
                   {activeLook.title}
                 </h1>
               </div>
               <span className="hidden sm:inline text-[11px] text-[#76736C] text-right max-w-[230px] leading-snug">
                 {activeLook.subtitle}
+              </span>
+              <span className="sm:hidden text-[9.5px] text-[#76736C] whitespace-nowrap shrink-0">
+                Tap item to try
               </span>
             </div>
 
@@ -350,7 +357,7 @@ export function LookbookHero({
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -6 }}
                 transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
-                className="grid grid-cols-3 gap-4 sm:gap-5 py-4"
+                className="grid grid-cols-3 gap-2 sm:gap-4 lg:gap-5 py-2 sm:py-4"
               >
                 {activeGarments.map((garment) => {
                   const chosenSize =
@@ -359,14 +366,14 @@ export function LookbookHero({
                   const isWornOnModel = activeWornGarmentId === garment.id;
 
                   return (
-                    <article key={garment.id} className="flex flex-col">
+                    <article key={garment.id} className="flex flex-col min-w-0">
                       {/* Click garment image to preview model wearing it on the left */}
                       <button
                         type="button"
                         onClick={() => handleSelectProductTryOn(garment.id)}
                         aria-pressed={isWornOnModel}
                         aria-label={`Show model wearing ${garment.name}`}
-                        className={`group relative aspect-[3/4] w-full flex items-center justify-center overflow-hidden cursor-pointer transition-all focus-visible:outline-none ${
+                        className={`group relative aspect-square sm:aspect-[3/4] w-full flex items-center justify-center overflow-hidden cursor-pointer transition-all focus-visible:outline-none ${
                           isWornOnModel
                             ? 'ring-1 ring-[#141413]'
                             : 'ring-1 ring-transparent hover:ring-[#CFCBC2]'
@@ -376,7 +383,7 @@ export function LookbookHero({
                           <GarmentVisual garment={garment} onHanger={false} />
                         </div>
                         <span
-                          className={`absolute bottom-1.5 left-1/2 -translate-x-1/2 text-[9px] font-semibold tracking-[0.16em] uppercase transition-opacity pointer-events-none ${
+                          className={`absolute bottom-1 left-1/2 -translate-x-1/2 text-[8px] sm:text-[9px] font-semibold tracking-[0.14em] uppercase transition-opacity pointer-events-none whitespace-nowrap ${
                             isWornOnModel
                               ? 'text-[#141413] opacity-100'
                               : 'text-[#76736C] opacity-0 group-hover:opacity-100'
@@ -387,26 +394,26 @@ export function LookbookHero({
                       </button>
 
                       {/* Clicking title also switches model to wear this piece */}
-                      <div className="pt-2 flex-1 flex flex-col">
+                      <div className="pt-1.5 sm:pt-2 flex-1 flex flex-col">
                         <button
                           type="button"
                           onClick={() => handleSelectProductTryOn(garment.id)}
                           className="text-left cursor-pointer focus-visible:outline-none"
                         >
-                          <h2 className="text-[11.5px] sm:text-[12.5px] font-semibold text-[#141413] leading-snug line-clamp-1 hover:underline underline-offset-2">
+                          <h2 className="text-[10.5px] sm:text-[12.5px] font-semibold text-[#141413] leading-snug line-clamp-1 hover:underline underline-offset-2">
                             {garment.name}
                           </h2>
                         </button>
-                        <p className="text-[10px] text-[#76736C] leading-snug mt-0.5 line-clamp-2 min-h-[1.75rem]">
+                        <p className="hidden sm:line-clamp-2 text-[10px] text-[#76736C] leading-snug mt-0.5 min-h-[1.75rem]">
                           {garment.subtitle}
                         </p>
-                        <p className="text-[11.5px] font-semibold tabular-nums text-[#141413] mt-1.5">
+                        <p className="text-[10.5px] sm:text-[11.5px] font-semibold tabular-nums text-[#141413] mt-0.5 sm:mt-1.5">
                           {formatEuro(garment.price)}
                         </p>
 
                         {/* Compact Segmented Size Selector */}
                         <div
-                          className="grid grid-cols-3 border border-[#D4D0C8] divide-x divide-[#D4D0C8] mt-2"
+                          className="grid grid-cols-3 border border-[#D4D0C8] divide-x divide-[#D4D0C8] mt-1.5 sm:mt-2"
                           role="group"
                           aria-label={`Select size for ${garment.name}`}
                         >
@@ -417,7 +424,7 @@ export function LookbookHero({
                                 key={size}
                                 type="button"
                                 onClick={() => handleSizeSelect(garment.id, size)}
-                                className={`h-7 text-[10px] font-semibold tracking-wider transition-colors cursor-pointer ${
+                                className={`h-7 text-[9.5px] sm:text-[10px] font-semibold tracking-wider transition-colors cursor-pointer ${
                                   active
                                     ? 'bg-[#141413] text-[#F4F3EF]'
                                     : 'bg-transparent text-[#141413] hover:bg-[#EAE8E2]'
@@ -433,7 +440,7 @@ export function LookbookHero({
                         <button
                           type="button"
                           onClick={() => handleAddSingle(garment)}
-                          className={`mt-1.5 h-8 w-full text-[10px] font-semibold tracking-[0.16em] uppercase transition-colors flex items-center justify-center gap-1 cursor-pointer ${
+                          className={`mt-1 sm:mt-1.5 h-8 w-full text-[9.5px] sm:text-[10px] font-semibold tracking-[0.14em] sm:tracking-[0.16em] uppercase transition-colors flex items-center justify-center gap-1 cursor-pointer ${
                             isJustAdded
                               ? 'bg-[#B81D24] text-white'
                               : 'bg-[#141413] text-[#F4F3EF] hover:bg-[#2A2927]'
@@ -456,19 +463,19 @@ export function LookbookHero({
             </AnimatePresence>
 
             {/* COMPLETE THE LOOK Bottom Bar */}
-            <div className="pt-3 border-t border-[#DCD9D0] flex items-center justify-between gap-4">
-              <span className="text-[10.5px] font-semibold tracking-[0.18em] uppercase text-[#141413]">
+            <div className="pt-2 sm:pt-3 border-t border-[#DCD9D0] flex items-center justify-between gap-3">
+              <span className="text-[10px] sm:text-[10.5px] font-semibold tracking-[0.16em] sm:tracking-[0.18em] uppercase text-[#141413] whitespace-nowrap">
                 Complete The Look
               </span>
 
-              <div className="flex items-center gap-4">
+              <div className="flex items-center gap-3 sm:gap-4 shrink-0">
                 <span className="text-xs font-semibold tabular-nums text-[#141413]">
                   {formatEuro(lookTotal)}
                 </span>
                 <button
                   type="button"
                   onClick={handleAddAll}
-                  className={`px-5 py-2 text-[10px] font-semibold tracking-[0.16em] uppercase transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
+                  className={`px-4 sm:px-5 py-2 text-[10px] font-semibold tracking-[0.16em] uppercase transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
                     addedAllLookId === activeLook.id
                       ? 'bg-[#B81D24] text-white'
                       : 'bg-[#141413] text-[#F4F3EF] hover:bg-[#2A2927]'

@@ -59,7 +59,7 @@ export function TheRailSection({
   }, [selectedGarment, onSelectGarment]);
 
   const handlePointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
-    if (selectedGarment) return;
+    if (selectedGarment || e.pointerType !== 'mouse') return;
     const el = scrollContainerRef.current;
     if (!el) return;
     setIsDragging(true);
@@ -71,12 +71,14 @@ export function TheRailSection({
   };
 
   const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
-    const rect = sectionRef.current?.getBoundingClientRect();
-    if (rect) {
-      cursorX.set(e.clientX - rect.left);
-      cursorY.set(e.clientY - rect.top);
+    if (e.pointerType === 'mouse') {
+      const rect = sectionRef.current?.getBoundingClientRect();
+      if (rect) {
+        cursorX.set(e.clientX - rect.left);
+        cursorY.set(e.clientY - rect.top);
+      }
     }
-    if (!isDragging || !scrollContainerRef.current) return;
+    if (!isDragging || e.pointerType !== 'mouse' || !scrollContainerRef.current) return;
     const dx = e.clientX - dragState.current.startX;
     if (Math.abs(dx) > 5) {
       dragState.current.hasMoved = true;
@@ -86,6 +88,13 @@ export function TheRailSection({
 
   const handlePointerUp = () => {
     setIsDragging(false);
+    window.setTimeout(() => {
+      dragState.current.hasMoved = false;
+    }, 0);
+  };
+
+  const scrollRailBy = (delta: number) => {
+    scrollContainerRef.current?.scrollBy({ left: delta, behavior: 'smooth' });
   };
 
   const handleAddSelected = () => {
@@ -100,13 +109,32 @@ export function TheRailSection({
       id="the-rail"
       ref={sectionRef}
       onPointerMove={handlePointerMove}
-      className="relative w-full min-h-screen pt-20 pb-12 bg-[#F4F3EF] flex flex-col justify-between overflow-hidden"
+      className="relative w-full min-h-[100dvh] pt-16 sm:pt-20 pb-10 sm:pb-12 bg-[#F4F3EF] flex flex-col justify-between overflow-hidden"
     >
-      {/* Subtle Seasonal Sub-Header */}
-      <div className="max-w-[1440px] w-full mx-auto px-6 lg:px-10">
+      {/* Subtle Seasonal Sub-Header + Mobile Rack Controls */}
+      <div className="max-w-[1440px] w-full mx-auto px-4 sm:px-6 lg:px-10 flex items-center justify-between gap-4">
         <p className="text-[10px] font-medium tracking-[0.22em] uppercase text-[#76736C]">
           BRAVELYN · Autumn / Winter 2026
         </p>
+
+        <div className="flex xl:hidden items-center gap-1.5">
+          <button
+            type="button"
+            onClick={() => scrollRailBy(-220)}
+            aria-label="Scroll rack left"
+            className="w-8 h-8 border border-[#D4D0C8] text-[#141413] flex items-center justify-center hover:bg-[#EAE8E2] cursor-pointer text-xs"
+          >
+            ←
+          </button>
+          <button
+            type="button"
+            onClick={() => scrollRailBy(220)}
+            aria-label="Scroll rack right"
+            className="w-8 h-8 border border-[#D4D0C8] text-[#141413] flex items-center justify-center hover:bg-[#EAE8E2] cursor-pointer text-xs"
+          >
+            →
+          </button>
+        </div>
       </div>
 
       {/* THE HORIZONTAL RAIL STAGE (Dimmed cleanly when a garment is opened inline) */}
@@ -132,7 +160,7 @@ export function TheRailSection({
             handlePointerUp();
             setHoveredId(null);
           }}
-          className={`no-scrollbar overflow-x-auto flex items-start justify-start xl:justify-center gap-3 sm:gap-4 lg:gap-5 px-6 lg:px-10 pt-8 pb-8 select-none ${
+          className={`no-scrollbar overflow-x-auto touch-pan-x flex items-start justify-start xl:justify-center gap-2 sm:gap-4 lg:gap-5 px-4 sm:px-6 lg:px-10 pt-8 pb-6 sm:pb-8 select-none ${
             isDragging ? 'cursor-grabbing' : 'cursor-grab'
           }`}
         >
@@ -144,7 +172,7 @@ export function TheRailSection({
                 key={garment.id}
                 onMouseEnter={() => setHoveredId(garment.id)}
                 onMouseLeave={() => setHoveredId(null)}
-                className="relative shrink-0 w-[180px] sm:w-[195px] xl:w-[196px] 2xl:w-[212px] flex flex-col items-center"
+                className="relative shrink-0 w-[162px] sm:w-[195px] xl:w-[196px] 2xl:w-[212px] flex flex-col items-center"
               >
                 <motion.button
                   type="button"
@@ -168,7 +196,7 @@ export function TheRailSection({
                     transformOrigin: '50% 24px',
                     marginTop: `${garment.railHookOffsetPx ?? 0}px`,
                   }}
-                  className="relative w-full h-[300px] sm:h-[330px] flex items-start justify-center cursor-pointer focus-visible:outline-none"
+                  className="relative w-full h-[265px] sm:h-[330px] flex items-start justify-center cursor-pointer focus-visible:outline-none"
                 >
                   <GarmentVisual garment={garment} onHanger={true} />
                 </motion.button>
@@ -198,23 +226,23 @@ export function TheRailSection({
         </motion.div>
       )}
 
-      {/* Bottom Split: Giant "The Rail" Title + Instruction Text (Frame 00:11) */}
+      {/* Bottom Split: Giant "The Rail" Title + Instruction Text */}
       <div
-        className={`max-w-[1440px] w-full mx-auto px-6 lg:px-10 pt-4 flex flex-col md:flex-row md:items-end justify-between gap-6 transition-opacity duration-300 ${
+        className={`max-w-[1440px] w-full mx-auto px-4 sm:px-6 lg:px-10 pt-4 flex flex-col md:flex-row md:items-end justify-between gap-4 sm:gap-6 transition-opacity duration-300 ${
           selectedGarment ? 'opacity-0 pointer-events-none' : 'opacity-100'
         }`}
       >
-        <h2 className="font-display text-[3.5rem] sm:text-[4.75rem] lg:text-[5.75rem] font-bold tracking-[-0.03em] leading-[0.92] text-[#141413]">
+        <h2 className="font-display text-[2.75rem] sm:text-[4.75rem] lg:text-[5.75rem] font-bold tracking-[-0.03em] leading-[0.92] text-[#141413]">
           The Rail
         </h2>
 
         <p className="text-[10px] leading-[1.7] tracking-[0.16em] uppercase text-[#76736C] max-w-[340px] md:text-right">
-          BRAVELYN Curated Edit — Hover a piece to inspect. Click to open on the
-          rail, or drag across the rack.
+          BRAVELYN Curated Edit — Tap a hanging piece to inspect, or swipe
+          horizontally across the rack.
         </p>
       </div>
 
-      {/* INLINE RAIL PRODUCT DETAIL OVERLAY (Exact match to frames 00:13 - 00:17) */}
+      {/* INLINE RAIL PRODUCT DETAIL OVERLAY (Full-viewport scrollable on mobile, inline on desktop) */}
       <AnimatePresence>
         {selectedGarment && (
           <motion.div
@@ -226,16 +254,26 @@ export function TheRailSection({
             role="dialog"
             aria-modal="true"
             aria-labelledby="rail-inline-title"
-            className="absolute inset-0 z-30 flex items-center justify-center px-6 lg:px-16 pt-16 pb-10"
+            className="fixed inset-0 z-50 md:absolute md:inset-0 md:z-30 bg-[#F4F3EF]/96 md:bg-transparent backdrop-blur-sm md:backdrop-blur-none overflow-y-auto md:overflow-visible flex items-start md:items-center justify-center px-5 sm:px-8 lg:px-16 pt-16 pb-10"
           >
+            {/* Mobile Close Trigger */}
+            <button
+              type="button"
+              onClick={() => onSelectGarment(null)}
+              aria-label="Close garment inspection"
+              className="md:hidden fixed top-4 right-4 z-50 w-10 h-10 bg-[#141413] text-[#F4F3EF] flex items-center justify-center text-sm font-semibold cursor-pointer"
+            >
+              ✕
+            </button>
+
             {/* Click dimmed background to return to rail */}
             <div
               onClick={() => onSelectGarment(null)}
-              className="absolute inset-0"
+              className="hidden md:block absolute inset-0"
               aria-hidden="true"
             />
 
-            <div className="relative z-10 max-w-[1100px] w-full grid grid-cols-1 md:grid-cols-12 gap-8 lg:gap-14 items-center">
+            <div className="relative z-10 max-w-[1100px] w-full grid grid-cols-1 md:grid-cols-12 gap-5 md:gap-8 lg:gap-14 items-center my-auto">
               {/* LEFT: Selected Garment on Wooden Hanger stepped forward off the rail */}
               <motion.div
                 initial={{ scale: 0.78, y: -30, rotate: -2.2 }}
@@ -243,9 +281,9 @@ export function TheRailSection({
                 exit={{ scale: 0.82, opacity: 0 }}
                 transition={{ duration: 0.52, ease: [0.16, 1, 0.3, 1] }}
                 style={{ transformOrigin: '50% 24px' }}
-                className="md:col-span-6 h-[340px] sm:h-[460px] flex items-center justify-center pointer-events-none"
+                className="md:col-span-6 h-[240px] sm:h-[340px] md:h-[460px] flex items-center justify-center pointer-events-none"
               >
-                <div className="w-full max-w-[340px] h-full">
+                <div className="w-full max-w-[260px] sm:max-w-[340px] h-full">
                   <GarmentVisual garment={selectedGarment} onHanger={true} />
                 </div>
               </motion.div>
@@ -256,7 +294,7 @@ export function TheRailSection({
                 animate={{ opacity: 1, x: 0 }}
                 exit={{ opacity: 0, x: 16 }}
                 transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
-                className="md:col-span-6 max-w-md"
+                className="md:col-span-6 max-w-md w-full mx-auto md:mx-0"
               >
                 <p className="text-[10px] font-semibold tracking-[0.22em] uppercase text-[#76736C]">
                   {selectedGarment.category}
@@ -264,20 +302,20 @@ export function TheRailSection({
 
                 <h3
                   id="rail-inline-title"
-                  className="font-display text-3xl sm:text-4xl font-semibold tracking-[-0.02em] text-[#141413] mt-1.5"
+                  className="font-display text-2xl sm:text-4xl font-semibold tracking-[-0.02em] text-[#141413] mt-1"
                 >
                   {selectedGarment.name}
                 </h3>
 
-                <p className="text-lg font-medium tabular-nums text-[#141413] mt-1.5">
+                <p className="text-base sm:text-lg font-medium tabular-nums text-[#141413] mt-1">
                   {formatEuro(selectedGarment.price)}
                 </p>
 
-                <p className="text-[13px] text-[#76736C] leading-relaxed mt-4">
+                <p className="text-[13px] text-[#76736C] leading-relaxed mt-3">
                   {selectedGarment.description}
                 </p>
 
-                <p className="text-[10px] font-medium tracking-[0.16em] uppercase text-[#76736C] mt-4 pb-4 border-b border-[#DCD9D0]">
+                <p className="text-[10px] font-medium tracking-[0.16em] uppercase text-[#76736C] mt-3 pb-3 border-b border-[#DCD9D0]">
                   {selectedGarment.fabricSpec}
                 </p>
 
@@ -299,7 +337,7 @@ export function TheRailSection({
                             key={size}
                             type="button"
                             onClick={() => setSelectedSize(size)}
-                            className={`w-10 h-10 text-xs font-semibold tracking-wider border transition-colors cursor-pointer ${
+                            className={`w-11 h-11 md:w-10 md:h-10 text-xs font-semibold tracking-wider border transition-colors cursor-pointer ${
                               active
                                 ? 'bg-[#141413] border-[#141413] text-[#F4F3EF]'
                                 : 'bg-transparent border-[#D4D0C8] text-[#141413] hover:border-[#141413]'
@@ -314,12 +352,12 @@ export function TheRailSection({
 
                   {/* Quantity + ADD TO BAG + BACK TO RAIL */}
                   <div className="flex flex-wrap items-center gap-2.5">
-                    <div className="inline-flex items-center h-10 border border-[#D4D0C8]">
+                    <div className="inline-flex items-center h-11 md:h-10 border border-[#D4D0C8]">
                       <button
                         type="button"
                         onClick={() => setQuantity((q) => Math.max(1, q - 1))}
                         aria-label="Decrease quantity"
-                        className="w-9 h-full flex items-center justify-center text-[#141413] hover:bg-[#EAE8E2] cursor-pointer"
+                        className="w-10 h-full flex items-center justify-center text-[#141413] hover:bg-[#EAE8E2] cursor-pointer"
                       >
                         <Minus className="w-3 h-3" />
                       </button>
@@ -330,7 +368,7 @@ export function TheRailSection({
                         type="button"
                         onClick={() => setQuantity((q) => Math.min(10, q + 1))}
                         aria-label="Increase quantity"
-                        className="w-9 h-full flex items-center justify-center text-[#141413] hover:bg-[#EAE8E2] cursor-pointer"
+                        className="w-10 h-full flex items-center justify-center text-[#141413] hover:bg-[#EAE8E2] cursor-pointer"
                       >
                         <Plus className="w-3 h-3" />
                       </button>
@@ -339,7 +377,7 @@ export function TheRailSection({
                     <button
                       type="button"
                       onClick={handleAddSelected}
-                      className={`flex-1 min-w-[140px] h-10 px-5 text-[11px] font-semibold tracking-[0.16em] uppercase transition-colors flex items-center justify-center gap-1.5 cursor-pointer ${
+                      className={`flex-1 min-w-[140px] h-11 md:h-10 px-5 text-[11px] font-semibold tracking-[0.16em] uppercase transition-colors flex items-center justify-center gap-1.5 cursor-pointer ${
                         justAdded
                           ? 'bg-[#B81D24] text-white'
                           : 'bg-[#141413] text-[#F4F3EF] hover:bg-[#2A2927]'
@@ -358,14 +396,14 @@ export function TheRailSection({
                     <button
                       type="button"
                       onClick={() => onSelectGarment(null)}
-                      className="h-10 px-4 border border-[#D4D0C8] text-[10.5px] font-semibold tracking-[0.16em] uppercase text-[#141413] hover:border-[#141413] hover:bg-[#EAE8E2] transition-colors cursor-pointer whitespace-nowrap"
+                      className="w-full sm:w-auto h-11 md:h-10 px-4 border border-[#D4D0C8] text-[10.5px] font-semibold tracking-[0.16em] uppercase text-[#141413] hover:border-[#141413] hover:bg-[#EAE8E2] transition-colors cursor-pointer whitespace-nowrap"
                     >
                       Back to Rail
                     </button>
                   </div>
                 </div>
 
-                <p className="text-[9.5px] tracking-[0.15em] uppercase text-[#76736C] mt-5 leading-relaxed">
+                <p className="text-[9.5px] tracking-[0.15em] uppercase text-[#76736C] mt-4 leading-relaxed">
                   Free shipping on orders over €250 · Complimentary garment bag
                   included
                 </p>

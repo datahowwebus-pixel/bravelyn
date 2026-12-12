@@ -17,9 +17,9 @@ export function AtelierFooter() {
       id="archive"
       className="w-full bg-[#141413] text-[#F4F3EF] border-t border-[#2E2D29]"
     >
-      <div className="max-w-[1440px] mx-auto px-6 lg:px-10 pt-16 pb-10">
+      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 pt-12 sm:pt-16 pb-8 sm:pb-10">
         {/* Top Maison Brand & Private Invitation Row */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 pb-14 border-b border-white/15">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-10 pb-10 sm:pb-14 border-b border-white/15">
           <div className="lg:col-span-6 space-y-5">
             <img
               src="/src/assets/images/bravelyn-logo-ivory.png"
@@ -71,7 +71,7 @@ export function AtelierFooter() {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="ENTER YOUR EMAIL"
-                  className="flex-1 h-12 px-4 bg-[#1C1B19] border border-white/20 text-xs tracking-[0.14em] text-[#F4F3EF] placeholder:text-[#847F75] focus:outline-none focus:border-[#F4F3EF] transition-colors"
+                  className="flex-1 h-12 px-4 bg-[#1C1B19] border border-white/20 text-base sm:text-xs tracking-[0.06em] sm:tracking-[0.14em] text-[#F4F3EF] placeholder:text-xs placeholder:tracking-[0.14em] placeholder:text-[#847F75] focus:outline-none focus:border-[#F4F3EF] transition-colors"
                 />
                 <button
                   type="submit"
@@ -86,7 +86,7 @@ export function AtelierFooter() {
         </div>
 
         {/* Maison Directory Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 py-12 border-b border-white/15">
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8 py-10 sm:py-12 border-b border-white/15">
           <div className="space-y-3">
             <p className="text-[10.5px] font-semibold tracking-[0.2em] uppercase text-[#9A958B]">
               Collections
